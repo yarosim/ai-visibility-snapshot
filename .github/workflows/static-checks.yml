@@ -41,5 +41,7 @@ jobs:
       - name: Link check (lychee)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,206,403,429 --exclude 'buy\.stripe\.com' --exclude 'formsubmit\.co' --exclude 'example\.com' './**/*.html'
+          # Canonical URLs for pages added in this change 404 until GitHub Pages deploys them.
+          # Own-origin only. Live pages on this host stay checked.
+          args: --no-progress --accept 200,206,403,429 --exclude 'buy\.stripe\.com' --exclude 'formsubmit\.co' --exclude 'example\.com' --exclude 'https://yarosim\.github\.io/ai-visibility-snapshot/(self-check-prompts|small-business-federal-contractor-ai-visibility|what-chatgpt-says-about-my-company|sdvosb-visibility-in-ai-search)\.html' './**/*.html'
           fail: true

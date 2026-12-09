@@ -10,14 +10,20 @@ In the repo on GitHub: Settings → Pages → Build and deployment → Deploy fr
 
 | File | Role |
 |---|---|
-| `index.html` | Sales page, question form, Snapshot intake, free mini-check |
+| `index.html` | Sales page, question form, Snapshot intake, free prompt list, free mini-check |
+| `self-check-prompts.html` | Free AI visibility self-check prompt list |
+| `small-business-federal-contractor-ai-visibility.html` | Guide: small-contractor AI visibility |
+| `what-chatgpt-says-about-my-company.html` | Guide: what ChatGPT says about a firm |
+| `sdvosb-visibility-in-ai-search.html` | Guide: SDVOSB visibility in AI answers |
 | `privacy.html` | What the forms collect |
-| `thank-you.html` | Form confirmation, and the Stripe return page when `paid=1` |
+| `thank-you.html` | Form confirmation, prompt-list delivery, and the Stripe return page when `paid=1` |
 | `config.js` | The only place to set the checkout URL |
 | `site.js` | Payment-link switch and form handler |
+| `assets/utm.js` | First-party UTM and referrer capture (sessionStorage, no cookies) |
+| `assets/og.png` | 1200×630 social image. Regenerate with `python3 scripts/render_og.py` |
 | `styles.css` | Layout |
-| `robots.txt` | Allows all crawlers, including AI crawlers |
-| `sitemap.xml` | Home and privacy |
+| `robots.txt` | Allows crawlers, including AI crawlers, and keeps paid download paths out |
+| `sitemap.xml` | Public pages on this host |
 | `favicon.svg`, `favicon-32.png` | Icon |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll |
 
@@ -58,14 +64,15 @@ Each form has:
 - A hidden `_honey` field. If it is filled, the browser does not send the form, and FormSubmit drops it if it arrives anyway.
 - A success or error message on the page (`role="status"`).
 - A `mailto:pnsgloballlc@gmail.com` link under the button.
+- Hidden `utm` and `source` fields. `assets/utm.js` fills them from `utm_*` query parameters and `document.referrer`, stored in `sessionStorage` for the tab. No cookies.
 
-The three forms are a question, the Snapshot intake, and the free mini-check. Field names, subjects, and the JSON block are specified under Automation contract.
+The forms are a question, the Snapshot intake, the free mini-check, and the free AI visibility self-check prompt list. Field names, subjects, and the JSON block are specified under Automation contract. The prompt list is also on the thank-you page when `form=prompts`, and on `self-check-prompts.html`. Kit is not wired up. FormSubmit remains the capture.
 
 ### Activate FormSubmit once, after deploy
 
 FormSubmit will not deliver mail until the inbox confirms the address. Do this yourself after the site is live. Don’t expect a test from this repo to have triggered it.
 
-1. Open the live page and submit one form with a real note (any of the three).
+1. Open the live page and submit one form with a real note (any of the forms).
 2. Check **pnsgloballlc@gmail.com** for FormSubmit’s activation message.
 3. Open the activation link in that message.
 4. Submit once more and confirm the message lands in that inbox.
@@ -88,6 +95,7 @@ An agent reads pnsgloballlc@gmail.com, picks out these messages, and runs delive
 |---|---|---|
 | Snapshot intake | `snapshot_order` | `[SNAPSHOT-ORDER] <company>` |
 | Free mini-check | `mini_check` | `[MINI-CHECK] <website>` |
+| Prompt list | `prompt_list` | `[PROMPT-LIST]` |
 | Question | `question` | `[QUESTION] <name>` |
 
 Gmail queries: `subject:[SNAPSHOT-ORDER]`, `subject:[MINI-CHECK]`, `subject:[QUESTION]`.
@@ -157,6 +165,10 @@ The `intake_json` value is a JSON string. If the email body HTML-escapes it (`&q
 ### Mini-check
 
 `form_type` is `mini_check`. `intake_json` keys, in order: `name`, `email`, `website`, `company`. Required on the form: `name`, `email`, `website`. `company` may be an empty string.
+
+### Prompt list
+
+`form_type` is `prompt_list`. `intake_json` keys, in order: `email`, `consent`. Both are required. `consent` is `"yes"`. Hidden fields `utm` and `source` carry the tab's stored utm query and referrer when JavaScript ran. There is no `intake_date`.
 
 ### Question
 

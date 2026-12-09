@@ -62,9 +62,12 @@
       var thanksCopy = {
         ask: "Your question is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered.",
         order: "Your Snapshot intake is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered. The report is delivered within 48 hours of a completed intake and payment. Pay through the secure checkout link if you have not yet.",
-        mini: "Your free mini-check request is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered with a short note from public pages, not the full Snapshot."
+        mini: "Your free mini-check request is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered with a short note from public pages, not the full Snapshot.",
+        prompts: "Your email is on its way to pnsgloballlc@gmail.com. The AI visibility self-check prompt list is below. It is not the full Snapshot, and it is not a promise that any AI engine will name your firm."
       };
       if (thanksCopy[kind]) thanks.textContent = thanksCopy[kind];
+      var promptsBlock = document.getElementById("thanks-prompts");
+      if (promptsBlock) promptsBlock.hidden = kind !== "prompts";
     }
   }
 
@@ -127,7 +130,8 @@
       var schemas = {
         snapshot_order: ["company", "legal_name", "website", "uei", "city_state", "service", "service_2", "naics", "cert", "region", "agency", "vehicle", "competitor", "problem", "contact_name", "email", "phone", "consent"],
         mini_check: ["name", "email", "website", "company"],
-        question: ["name", "email", "company", "message"]
+        question: ["name", "email", "company", "message"],
+        prompt_list: ["email", "consent"]
       };
       var keys = schemas[formType];
       if (keys) {
@@ -142,6 +146,8 @@
         setHidden("_subject", "[SNAPSHOT-ORDER] " + oneLine(fieldValue("company")));
       } else if (formType === "mini_check") {
         setHidden("_subject", "[MINI-CHECK] " + oneLine(fieldValue("website")));
+      } else if (formType === "prompt_list") {
+        setHidden("_subject", "[PROMPT-LIST]");
       } else if (formType === "question") {
         setHidden("_subject", "[QUESTION] " + oneLine(fieldValue("name")));
       }
@@ -187,6 +193,10 @@
             throw new Error(result.body.message || "Something went wrong.");
           }
           var formKey = form.getAttribute("data-form");
+          if (formKey === "prompts") {
+            window.location.href = "thank-you.html?form=prompts";
+            return;
+          }
           var okCopy = {
             ask: "Thanks. Your question is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered.",
             order: "Thanks. Your Snapshot intake is on its way to pnsgloballlc@gmail.com. We’ll reply to the email you entered. The report is delivered within 48 hours of a completed intake and payment.",
@@ -211,4 +221,41 @@
         });
     });
   });
+
+  var sticky = document.getElementById("sticky-cta");
+  if (sticky) {
+    var coverIds = ["prompts", "order", "ask", "mini"];
+    var coverEls = coverIds.map(function (id) {
+      return document.getElementById(id);
+    }).filter(Boolean);
+    var covering = false;
+
+    function updateSticky() {
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - doc.clientHeight;
+      var ratio = scrollable > 0 ? (window.scrollY || doc.scrollTop || 0) / scrollable : 0;
+      var show = ratio >= 0.4 && !covering;
+      sticky.hidden = !show;
+      document.body.classList.toggle("has-sticky-cta", show);
+    }
+
+    if (coverEls.length && "IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.setAttribute("data-sticky-cover", entry.isIntersecting ? "1" : "0");
+        });
+        covering = coverEls.some(function (el) {
+          return el.getAttribute("data-sticky-cover") === "1";
+        });
+        updateSticky();
+      }, { threshold: 0.12 });
+      coverEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky);
+    updateSticky();
+  }
 })();

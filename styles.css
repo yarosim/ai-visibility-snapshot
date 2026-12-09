@@ -54,7 +54,7 @@ footer p:last-child{margin-bottom:0}
 .final{text-align:center}
 .final .btn{font-size:18px;padding:15px 28px}
 .btn + .fine{margin-top:12px}
-#order,#ask,#mini,#main{scroll-margin-top:96px}
+#order,#ask,#mini,#main,#prompts,#pricing{scroll-margin-top:96px}
 @media(max-width:520px){
   .brand{font-size:15px;line-height:1.25}
 }
@@ -91,3 +91,16 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px soli
 @media(max-width:420px){
   .btn.small{padding:8px 10px;font-size:13px}
 }
+.cta-row .btn{max-width:100%;white-space:normal;line-height:1.35}
+.text-link{font-weight:700}
+.guide-list{margin:0;padding-left:1.2em}
+.guide-list li{margin:8px 0}
+.related h2{font-size:18px}
+.prompt-list{margin:8px 0 16px;padding-left:1.2em}
+.prompt-list li{margin:8px 0}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(15,27,45,.08);padding:10px 0 12px}
+.sticky-cta[hidden]{display:none}
+.sticky-cta .btn{display:block;width:100%;white-space:normal;line-height:1.35}
+.sticky-cta .fine{margin:6px 0 0;text-align:center}
+body.has-sticky-cta{padding-bottom:150px}
+.disclaimer{font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}

@@ -9,10 +9,18 @@
 <title>Privacy | Federal AI Visibility Snapshot</title>
 <meta name="description" content="What the Federal AI Visibility Snapshot forms collect, and how those submissions are emailed to pnsgloballlc@gmail.com. We do not sell this information.">
 <link rel="canonical" href="https://yarosim.github.io/ai-visibility-snapshot/privacy.html">
-<meta property="og:title" content="Privacy | Federal AI Visibility Snapshot">
-<meta property="og:description" content="What the forms collect, and how submissions are emailed to pnsgloballlc@gmail.com.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Federal AI Visibility Snapshot">
+<meta property="og:title" content="Privacy | Federal AI Visibility Snapshot">
+<meta property="og:description" content="What the Federal AI Visibility Snapshot forms collect, and how those submissions are emailed to pnsgloballlc@gmail.com. We do not sell this information.">
 <meta property="og:url" content="https://yarosim.github.io/ai-visibility-snapshot/privacy.html">
+<meta property="og:image" content="https://yarosim.github.io/ai-visibility-snapshot/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | Federal AI Visibility Snapshot">
+<meta name="twitter:description" content="What the Federal AI Visibility Snapshot forms collect, and how those submissions are emailed to pnsgloballlc@gmail.com. We do not sell this information.">
+<meta name="twitter:image" content="https://yarosim.github.io/ai-visibility-snapshot/assets/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="stylesheet" href="styles.css">
@@ -28,7 +36,7 @@
 <main id="main">
   <div class="wrap prose">
     <h1>Privacy</h1>
-    <p>This page covers the Federal AI Visibility Snapshot site. Updated 25 September 2026.</p>
+    <p>This page covers the Federal AI Visibility Snapshot site. Updated 9 December 2026.</p>
     <p><a href="index.html">Back to the Snapshot page</a></p>
 
     <h2>What the forms collect</h2>
@@ -37,8 +45,10 @@
       <li><strong>Ask a question:</strong> name, work email, company, and message.</li>
       <li><strong>Snapshot intake:</strong> company, legal name (optional), website, UEI (optional), city and state (optional), main service, second service (optional), primary NAICS, certification, region (optional), main target agency, contract vehicles (optional), up to 3 competitors (optional), the buyer problem you solve (optional), contact name, email, phone (optional), and a checkbox that you agree to be contacted.</li>
       <li><strong>Free mini-check:</strong> name, email, company (optional), and company website.</li>
+      <li><strong>AI visibility self-check prompt list:</strong> email, and a checkbox that you agree to be contacted about the list.</li>
     </ul>
-    <p>Each submission also includes the form type and this page’s address. The Snapshot form includes the time you submitted and a JSON copy of the same answers. FormSubmit sends you a short confirmation at the email address you entered.</p>
+    <p>Each submission also includes the form type and this page’s address. The Snapshot form includes the time you submitted and a JSON copy of the same answers. If this tab stored them, the submission also includes the utm parameters from the link you opened and the referring page address. Those values sit in sessionStorage for this tab only. They are not cookies, and they are sent only when you submit a form. FormSubmit sends you a short confirmation at the email address you entered.</p>
+    <p>Card payment for the $497 Snapshot is handled by Stripe at the checkout link. This site does not receive your card number. The receipt comes from Stripe.</p>
 
     <h2>Where it goes</h2>
     <p>The form is delivered by <a href="https://formsubmit.co/">FormSubmit.co</a>, which emails the submission to <a href="mailto:pnsgloballlc@gmail.com">pnsgloballlc@gmail.com</a>. That inbox is how we receive every message about this offer. We use it to reply, and, if you ordered, to prepare your Snapshot. FormSubmit’s own privacy policy is on their site.</p>
@@ -56,12 +66,17 @@
   </div>
 </main>
 <footer>
-  <div class="wrap">
+  <div class="wrap related">
+    <h2>Related free tools</h2>
+    <ul class="guide-list">
+      <li><a href="https://yarosim.github.io/yarosecurity/?utm_source=crosslink&amp;utm_medium=crosslink&amp;utm_campaign=yarosecurity&amp;utm_content=aivis-footer-20261209">YaRo Security</a>: fixed-price security reports for small businesses, plus a free section of a NIST SP 800-171 checklist. Guidance, not an audit or legal advice.</li>
+    </ul>
     <p>Federal AI Visibility Snapshot is offered by the team behind <a href="https://govcontrack.org/">GovConTrack</a>. Not affiliated with or endorsed by the SBA, GSA, OpenAI, Perplexity or Google. ChatGPT, Perplexity and Google are trademarks of their respective owners. AI answers vary by time, location and account. Reports record dated observations and aren't guarantees of future visibility or contract awards.</p>
     <p>Contact: <a href="mailto:pnsgloballlc@gmail.com">pnsgloballlc@gmail.com</a> · <a href="privacy.html">Privacy</a> · <a href="index.html#order">Intake form</a> · <a href="index.html#ask">Ask a question</a></p>
   </div>
 </footer>
 <script src="config.js"></script>
+<script src="assets/utm.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
