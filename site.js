@@ -10,7 +10,7 @@
   document.querySelectorAll("[data-pay]").forEach(function (el) {
     if (!pay) {
       var fallback = el.getAttribute("data-fallback");
-      if (fallback) el.setAttribute("href", fallback);
+      if (fallback && !/^\s*(javascript|data|vbscript):/i.test(fallback)) el.setAttribute("href", fallback);
       return;
     }
     el.setAttribute("href", pay);
